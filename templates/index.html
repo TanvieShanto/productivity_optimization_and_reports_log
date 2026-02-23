@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Factory Management Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; max-width: 1000px; margin: auto; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; margin-top: 0; color: #333; }
+        label { display: block; margin-top: 15px; font-weight: 600; color: #555; font-size: 0.9em; }
+        input, select, button, textarea { width: 100%; padding: 12px; margin-top: 5px; border-radius: 6px; border: 1px solid #ddd; box-sizing: border-box; }
+        .time-container { display: flex; gap: 15px; margin-top: 10px; }
+        .time-group { flex: 1; }
+        button { font-weight: bold; color: white; border: none; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        .btn-opt { background: #007bff; }
+        .btn-log { background: #28a745; }
+        .history-link { display: block; text-align:center; margin-top: 30px; font-weight: bold; text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1 style="text-align:center; color: #2c3e50;">🏭 Packing Production Center</h1>
+    
+    <div class="grid">
+        <div class="card">
+            <h2>🚀 Plan Optimizer</h2>
+            <form action="/optimize" method="post">
+                <label>Select Product:</label>
+                <select name="product_name">
+                    {% for p in products %}<option>{{ p.product_name }}</option>{% endfor %}
+                </select>
+                <label>Personnel Available:</label>
+                <input type="number" name="total_manpower" placeholder="Total Staff" required>
+                <button type="submit" class="btn-opt">Calculate Best Arrangement</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>📝 Daily Log Engine</h2>
+            <form action="/save_log" method="post">
+                <label>Belt Number:</label>
+                <input type="text" name="belt_number" placeholder="e.g. Belt 01" required>
+
+                <label>Select Product:</label>
+                <select name="product_name">
+                    {% for p in products %}<option>{{ p.product_name }}</option>{% endfor %}
+                </select>
+
+                <label>Actual Staff Used:</label>
+                <input type="number" name="manpower" required>
+
+                <div class="time-container">
+                    <div class="time-group">
+                        <label>Start Time</label>
+                        <input type="time" name="start_time" required>
+                    </div>
+                    <div class="time-group">
+                        <label>End Time</label>
+                        <input type="time" name="end_time" required>
+                    </div>
+                </div>
+
+                <label>Downtime (Minutes):</label>
+                <input type="number" name="downtime" value="0" placeholder="Lost minutes (Machine/Power)">
+
+                <label>Actual Shippers (Boxes) Packed:</label>
+                <input type="number" name="actual_shippers" required>
+
+                <label>Comment / Anomaly Justification:</label>
+                <textarea name="comments" rows="2" placeholder="e.g. Machine breakdown, Power cut..."></textarea>
+
+                <button type="submit" class="btn-log">Submit Log & Calculate Efficiency</button>
+            </form>
+        </div>
+    </div>
+    <a href="/history" class="history-link">📊 View Detailed Production History</a>
+</body>
+</html>
